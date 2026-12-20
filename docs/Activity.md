@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **user_id** | **str** | User who added document | [optional] 
 **delegation** | [**ActivityDelegation**](ActivityDelegation.md) |  | [optional] 
 **document_id** | **object** | Document Identifier | [optional] 
+**slug** | **str** | Slug of the document ShortLink created by this activity. | [optional]
+**version_key** | **str** | Pinned document version selected when creating the document ShortLink, when applicable. | [optional]
 **artifact_id** | **object** | Document Artifact Identifier | [optional] 
 **attribute_key** | **object** | Document Attribute Key | [optional] 
 **entity_type_id** | **str** | Entity Type Identifier | [optional] 

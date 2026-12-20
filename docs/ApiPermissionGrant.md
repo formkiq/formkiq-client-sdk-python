@@ -114,7 +114,11 @@ An explicit permission grant. Scoped names match those returned by the permissio
 
 * `DELETE_SCHEMAS` (value: `'DELETE_SCHEMAS'`)
 
+* `READ_SHORTLINKS` (value: `'READ_SHORTLINKS'`)
+
 * `WRITE_SHORTLINKS` (value: `'WRITE_SHORTLINKS'`)
+
+* `DELETE_SHORTLINKS` (value: `'DELETE_SHORTLINKS'`)
 
 * `READ_SYSTEM_MANAGEMENT` (value: `'READ_SYSTEM_MANAGEMENT'`)
 

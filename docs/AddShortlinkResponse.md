@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url** | **str** | Shortlink URL | [optional] 
+**shortlink** | [**DocumentShortlink**](DocumentShortlink.md) |  | [optional]
 
 ## Example
 

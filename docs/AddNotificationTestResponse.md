@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**message** | **str** | Queueing result | 
+**message** | **str** | Provider acceptance message |
 
 ## Example
 

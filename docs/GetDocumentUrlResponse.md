@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **document_id** | **str** | Document Identifier | [optional] 
 **artifact_id** | **str** | Artifact Identifier | [optional] 
 **url** | **str** | Document content url | [optional] 
+**expires_at** | **datetime** | UTC timestamp of the configured expiration of the returned URL. | [optional]
+**shortlink** | [**DocumentShortlink**](DocumentShortlink.md) |  | [optional]
 **headers** | **Dict[str, object]** |  | [optional] 
 
 ## Example

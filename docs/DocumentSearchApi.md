@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **document_search**
-> DocumentSearchResponse document_search(document_search_request, site_id=site_id, limit=limit, next=next, previous=previous, projection=projection)
+> DocumentSearchResponse document_search(document_search_request, site_id=site_id, limit=limit, next=next, previous=previous, projection=projection, include_child_documents=include_child_documents)
 
 Document search
 
@@ -77,10 +77,11 @@ with formkiq_client.ApiClient(configuration) as api_client:
     next = 'next_example' # str | Next page of results token (optional)
     previous = 'previous_example' # str | Previous page of results token (optional)
     projection = 'DOCUMENTS' # str | Controls the search response projection. `DOCUMENTS` returns matching documents and pagination tokens. `COUNT` returns `count` and `truncated`, and omits `documents`, `next`, and `previous`. (optional) (default to 'DOCUMENTS')
+    include_child_documents = False # bool | Set to `true` to include each result's direct child documents from the selected site in its nested `documents` array. Applies to the `DOCUMENTS` projection. Pagination applies to the top-level search results. (optional) (default to False)
 
     try:
         # Document search
-        api_response = api_instance.document_search(document_search_request, site_id=site_id, limit=limit, next=next, previous=previous, projection=projection)
+        api_response = api_instance.document_search(document_search_request, site_id=site_id, limit=limit, next=next, previous=previous, projection=projection, include_child_documents=include_child_documents)
         print("The response of DocumentSearchApi->document_search:\n")
         pprint(api_response)
     except Exception as e:
@@ -100,6 +101,7 @@ Name | Type | Description  | Notes
  **next** | **str**| Next page of results token | [optional] 
  **previous** | **str**| Previous page of results token | [optional] 
  **projection** | **str**| Controls the search response projection. &#x60;DOCUMENTS&#x60; returns matching documents and pagination tokens. &#x60;COUNT&#x60; returns &#x60;count&#x60; and &#x60;truncated&#x60;, and omits &#x60;documents&#x60;, &#x60;next&#x60;, and &#x60;previous&#x60;. | [optional] [default to &#39;DOCUMENTS&#39;]
+ **include_child_documents** | **bool**| Set to &#x60;true&#x60; to include each result&#39;s direct child documents from the selected site in its nested &#x60;documents&#x60; array. Applies to the &#x60;DOCUMENTS&#x60; projection. Pagination applies to the top-level search results. | [optional] [default to False]
 
 ### Return type
 

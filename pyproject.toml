@@ -1,6 +1,6 @@
 [project]
 name = "formkiq_client"
-version = "1.0.0"
+version = "1.19.3"
 description = "FormKiQ API JWT"
 authors = [
   {name = "FormKiQ",email = "support@formkiq.com"},

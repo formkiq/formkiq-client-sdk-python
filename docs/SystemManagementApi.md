@@ -293,7 +293,7 @@ No authorization required
 
 Send a test notification
 
-Queues a test email using the site's saved notification configuration
+Submit one email using the site's latest saved SMTP or SES configuration. Requires site administrator access. A 200 response confirms provider acceptance, not inbox delivery. This replaces the previous 202 queue acknowledgement. If the outcome is UNKNOWN, check for the email before submitting another test.
 
 ### Example
 
@@ -359,8 +359,12 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**202** | Test notification queued |  * Access-Control-Allow-Origin -  <br>  * Access-Control-Allow-Methods -  <br>  * Access-Control-Allow-Headers -  <br>  |
+**200** | Email accepted by the configured provider |  * Access-Control-Allow-Origin -  <br>  * Access-Control-Allow-Methods -  <br>  * Access-Control-Allow-Headers -  <br>  |
 **400** | Invalid request or notification configuration |  -  |
+**401** | The caller is unauthorized for the site |  -  |
+**422** | The configured provider could not submit the message |  -  |
+**502** | Worker invocation or upstream service failure |  -  |
+**504** | The request timed out before provider acceptance could be confirmed |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3457,7 +3461,7 @@ with formkiq_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = formkiq_client.SystemManagementApi(api_client)
     site_id = 'site_id_example' # str | Site Identifier
-    update_configuration_request = formkiq_client.UpdateConfigurationRequest() # UpdateConfigurationRequest | 
+    update_configuration_request = {"docusign":{"accountId":"a1111111-b222-4333-8444-e55555555555","environment":"PRODUCTION","userId":"configured-service-user-id","integrationKey":"configured-integration-key","rsaPrivateKey":"REPLACE_WITH_RSA_PRIVATE_KEY"},"additionalDocusignAccounts":[{"accountId":"b1111111-c222-4333-8444-f55555555555","environment":"PRODUCTION","userId":"configured-service-user-id","integrationKey":"configured-integration-key","rsaPrivateKey":"REPLACE_WITH_RSA_PRIVATE_KEY"}]} # UpdateConfigurationRequest |
 
     try:
         # Update site configuration

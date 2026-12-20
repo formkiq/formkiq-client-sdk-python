@@ -1116,15 +1116,25 @@ No authorization required
 Get document content url
 
 Returns a URL for the document's contents. Direct S3 presigned URLs expire after 48 hours by default.
+When FormKiQ applies a duration, `expiresAt` gives the configured expiration of the returned URL.
+External URLs returned directly omit `expiresAt`.
 
 With the Shortlinks Add-On Module, use `format=short&maxUses=1` for a single-redemption short link,
 or set `maxUses` to a larger positive integer to allow that many redemptions. Omitting `maxUses`
 permits unlimited redemptions during the short link's validity period.
 
-For usage-limited short links, `duration` controls the short link's validity in hours.
-Each successful redemption generates a fresh S3 presigned URL valid for 20 seconds.
+For URL short links, `duration` defaults to 168 hours. The response reports
+the configured redemption deadline in `expiresAt` and includes `shortlink` metadata
+with the issued slug and access mode. Each successful redemption of a
+usage-limited short link to S3 generates a fresh S3 presigned URL valid for 20 seconds.
 The S3 request must start before expiry; a download already in progress can continue afterward.
 The S3 URL itself can be reused during those 20 seconds.
+
+Short-link creation requires the caller's normal document authorization.
+The issued URL redirects anonymously from `/s/{slug}` using the existing URL-shortening
+behavior. To require authentication at resolution, create a short link through
+`POST /shortlinks` with a `document` target. Its `/s/{slug}` URL redirects to
+`/s/documents/{slug}/url` on the Shortlinks API.
 
 ### Example
 
@@ -1159,7 +1169,7 @@ with formkiq_client.ApiClient(configuration) as api_client:
     inline = False # bool | Request inline delivery. S3-backed SVG documents identified by content type or filename are always served as attachments. (optional) (default to False)
     bypass_watermark = False # bool | Allow the by pass of watermark (only allowed by GOVERN / ADMIN permissions) (optional) (default to False)
     format = 'format_example' # str | Return a shortlink URL when set to `short`; available as an Add-On Module (optional)
-    max_uses = 1 # int | Maximum number of successful short-link redemptions. Requires `format=short` and the Shortlinks Add-On Module. Set to `1` for a single redemption; omit for unlimited redemptions during the short link's validity period. (optional)
+    max_uses = 1 # int | Maximum number of successful short-link redemptions. Requires `format=short` and the Shortlinks Add-On Module. Set to `1` for a single redemption. Omit for unlimited redemptions during the short link's validity period. (optional)
     accelerate = False # bool | Use S3 Transfer Acceleration for presigned transfer URLs targeting the FormKiQ documents bucket, including internal uploads of inline content. Requires EnableS3TransferAcceleration=true on the deployment; additional transfer charges apply. Defaults to false. Has no effect on inline content returned by the API. Unavailable acceleration, external download URLs, and watermarked downloads return HTTP 400. (optional) (default to False)
 
     try:
@@ -1187,7 +1197,7 @@ Name | Type | Description  | Notes
  **inline** | **bool**| Request inline delivery. S3-backed SVG documents identified by content type or filename are always served as attachments. | [optional] [default to False]
  **bypass_watermark** | **bool**| Allow the by pass of watermark (only allowed by GOVERN / ADMIN permissions) | [optional] [default to False]
  **format** | **str**| Return a shortlink URL when set to &#x60;short&#x60;; available as an Add-On Module | [optional] 
- **max_uses** | **int**| Maximum number of successful short-link redemptions. Requires &#x60;format&#x3D;short&#x60; and the Shortlinks Add-On Module. Set to &#x60;1&#x60; for a single redemption; omit for unlimited redemptions during the short link&#39;s validity period. | [optional] 
+ **max_uses** | **int**| Maximum number of successful short-link redemptions. Requires &#x60;format&#x3D;short&#x60; and the Shortlinks Add-On Module. Set to &#x60;1&#x60; for a single redemption. Omit for unlimited redemptions during the short link&#39;s validity period. | [optional]
  **accelerate** | **bool**| Use S3 Transfer Acceleration for presigned transfer URLs targeting the FormKiQ documents bucket, including internal uploads of inline content. Requires EnableS3TransferAcceleration&#x3D;true on the deployment; additional transfer charges apply. Defaults to false. Has no effect on inline content returned by the API. Unavailable acceleration, external download URLs, and watermarked downloads return HTTP 400. | [optional] [default to False]
 
 ### Return type
@@ -1207,7 +1217,9 @@ No authorization required
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | 200 OK |  * Access-Control-Allow-Origin -  <br>  * Access-Control-Allow-Methods -  <br>  * Access-Control-Allow-Headers -  <br>  |
+**200** | 200 OK |  * Access-Control-Allow-Origin -  <br>  * Access-Control-Allow-Methods -  <br>  * Access-Control-Allow-Headers -  <br>  * Cache-Control - Target update responses use no-store. <br>  |
+**400** | Invalid short-link parameters or Shortlinks Add-On Module unavailable. |  -  |
+**403** | The caller lacks permission to access the document. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

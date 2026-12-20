@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**account_id** | **str** | Account identifier used to match an explicitly supplied accountId query parameter. It is optional for the default docusign configuration and required for each additionalDocusignAccounts entry. Setting this field alone does not override provider account discovery. Requests omitting accountId retain the default configuration and first-account behavior. | [optional]
 **environment** | [**DocusignEnvironment**](DocusignEnvironment.md) |  | [optional] 
 **user_id** | **str** | Docusign UserId | [optional] 
 **integration_key** | **str** | Docusign Integration Key or ClientId | [optional] 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **site_id** | **str** | Site Identifier | [optional] 
 **title** | **str** | Site Title | [optional] 
 **status** | [**SiteStatus**](SiteStatus.md) |  | [optional] 
-**permission** | [**SitePermission**](SitePermission.md) |  | [optional] 
+**permission** | [**SitePermission**](SitePermission.md) | Deprecated: use permissions | [optional]
 **roles** | **List[str]** | List of roles used to get permissions | [optional] 
 **permissions** | [**List[ApiPermissionGrant]**](ApiPermissionGrant.md) |  | [optional] 
 **upload_email** | **str** | SiteId document upload email address | [optional] 

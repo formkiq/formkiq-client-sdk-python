@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **content_length** | **int** | Document size | [optional] 
 **version_id** | **str** | Document version | [optional] 
 **belongs_to_document_id** | **str** | Parent Document Identifier | [optional] 
+**documents** | [**List[ChildDocument]**](ChildDocument.md) | Direct child documents from the selected site. Included when &#x60;POST /search&#x60; uses &#x60;includeChildDocuments&#x3D;true&#x60;. An empty array indicates that the result has no children in the selected site. | [optional]
 **matched_attribute** | [**DocumentSearchMatchAttribute**](DocumentSearchMatchAttribute.md) |  | [optional] 
 **matched_tag** | [**DocumentSearchMatchTag**](DocumentSearchMatchTag.md) |  | [optional] 
 **matched_tags** | [**List[DocumentSearchMatchTag]**](DocumentSearchMatchTag.md) |  | [optional] 
